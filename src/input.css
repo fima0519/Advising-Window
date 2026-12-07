@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+ .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    /* Custom subtle scrollbars for independent table panels */
+    .panel-scroll::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .panel-scroll::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 9999px;
+    }
+    .panel-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+      border: 2px solid #F1F5F9;
+    }
+    .panel-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+/* NSU Online Advising - Custom Theme */
+@theme {
+  /* NSU Brand Colors */
+  --color-nsu-navy: #06336B;
+  --color-on-nsu-navy: #FFFFFF;
+  --color-nsu-navy-hover: #0A428A;
+
+  /* Timer Colors */
+  --color-timer-bg: #DCEAFE;
+  --color-on-timer-bg: #0F294A;
+  --color-timer-accent: #0B57D0;
+
+  /* Advising Rules Colors */
+  --color-rules-bg: #DCFCE7;
+  --color-on-rules-bg: #14532D;
+  --color-rules-border: #86EFAC;
+  --color-rules-icon: #15803D;
+
+  /* Status Colors */
+  --color-status-full-bg: #FEE2E2;
+  --color-on-status-full-bg: #991B1B;
+  --color-status-full-dot: #EF4444;
+
+  --color-status-completed-bg: #DCFCE7;
+  --color-on-status-completed-bg: #166534;
+  --color-status-completed-dot: #16A34A;
+
+  --color-status-advised-bg: #FEF3C7;
+  --color-on-status-advised-bg: #92400E;
+  --color-status-advised-dot: #F59E0B;
+
+  --color-status-prereq-bg: #DBEAFE;
+  --color-on-status-prereq-bg: #1E40AF;
+  --color-status-prereq-dot: #2563EB;
+
+  /* Action Colors */
+  --color-action-blue-bg: #EFF6FF;
+  --color-on-action-blue-bg: #1D4ED8;
+  --color-action-blue-border: #BFDBFE;
+  --color-danger-icon: #DC2626;
+
+  /* Light Theme */
+  --color-light-primary: #06336B;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #DCEAFE;
+  --color-light-on-primary-container: #001B3F;
+
+  --color-light-secondary: #535E77;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #D7E2FF;
+  --color-light-on-secondary-container: #0F1B31;
+
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+
+  --color-light-background: #F2F5FA;
+  --color-light-on-background: #1A1B1F;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-container-low: #F8FAFC;
+  --color-light-surface-container: #F1F5F9;
+  --color-light-surface-container-high: #E8EEF5;
+
+  --color-light-on-surface: #1A1B1F;
+  --color-light-on-surface-variant: #475569;
+  --color-light-outline: #747781;
+  --color-light-outline-variant: #D5DEE9;
+
+  /* Dark Theme */
+  --color-dark-primary: #ABC7FF;
+  --color-dark-on-primary: #002F66;
+  --color-dark-primary-container: #06336B;
+  --color-dark-on-primary-container: #D7E2FF;
+
+  --color-dark-secondary: #BBC6E3;
+  --color-dark-on-secondary: #253047;
+  --color-dark-secondary-container: #3E4961;
+  --color-dark-on-secondary-container: #D7E2FF;
+
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+
+  --color-dark-background: #121317;
+  --color-dark-on-background: #E2E2E7;
+  --color-dark-surface: #1A1B1F;
+  --color-dark-surface-container-low: #1E2024;
+  --color-dark-surface-container: #24262B;
+  --color-dark-surface-container-high: #2F3035;
+
+  --color-dark-on-surface: #E2E2E7;
+  --color-dark-on-surface-variant: #C4C6D1;
+  --color-dark-outline: #8D909B;
+  --color-dark-outline-variant: #434750;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-page-padding: 20px;
+
+  /* Typography */
+  --font-timer: "Inter", sans-serif;
+  --font-headline: "Inter", sans-serif;
+  --font-title: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+
+  --text-timer-lg: 28px;
+  --text-headline-md: 20px;
+  --text-title-lg: 17px;
+  --text-title-md: 15px;
+  --text-body-md: 14px;
+  --text-body-sm: 13px;
+  --text-label-lg: 14px;
+  --text-label-md: 12px;
+  --text-label-sm: 11px;
+
+  --leading-timer-lg: 32px;
+  --leading-headline-md: 28px;
+  --leading-title-lg: 24px;
+  --leading-title-md: 22px;
+  --leading-body-md: 20px;
+  --leading-body-sm: 18px;
+  --leading-label-lg: 20px;
+  --leading-label-md: 16px;
+  --leading-label-sm: 16px;
+
+  /* Transitions */
+  --transition-duration-state-change: 150ms;
+  --transition-duration-surface-enter: 200ms;
+
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Global Styles */
+@layer base {
+  html {
+    font-family: "Inter", sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-light-background);
+    color: var(--color-light-on-background);
+  }
+}
