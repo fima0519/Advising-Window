@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="en">
+    <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NSU Online Advising</title>
+  <link href="src/output.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-timer-bg selection:text-nsu-navy">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="bg-nsu-navy text-on-nsu-navy px-gutter-lg md:px-gutter-xl py-gutter-md shadow-sm relative z-30">
+      <div class="max-w-[1648px] mx-auto flex items-center justify-between gap-gutter-md">
+        <!-- Left Brand & Page Title -->
+        <div class="flex items-center gap-gutter-md lg:gap-gutter-lg min-w-0">
+          <div class="flex items-center gap-gutter-sm md:gap-gutter-md shrink-0">
+            <!-- North South University Seal SVG -->
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="North South University Logo" class="shrink-0 md:w-[42px] md:h-[42px]">
+              <circle cx="24" cy="24" r="22" fill="#0A428A" stroke="#DCEAFE" stroke-width="2"></circle>
+              <circle cx="24" cy="24" r="17.5" stroke="#ABC7FF" stroke-width="1" stroke-dasharray="2 2"></circle>
+              <path d="M14 27C14 27 18 24 24 26C30 24 34 27 34 27V18C34 18 30 16 24 18C18 16 14 18 14 18V27Z" fill="#FFFFFF" fill-opacity="0.92"></path>
+              <path d="M24 18V26" stroke="#06336B" stroke-width="1.5"></path>
+              <path d="M24 11L25.5 14.5H29L26.2 16.6L27.2 20L24 18L20.8 20L21.8 16.6L19 14.5H22.5L24 11Z" fill="#DCEAFE"></path>
+              <path d="M15 31.5C17.5 34 20.5 35.2 24 35.2C27.5 35.2 30.5 34 33 31.5" stroke="#DCEAFE" stroke-width="1.6" stroke-linecap="round"></path>
+            </svg>
+            <span data-design-text-token="headline-md" class="hidden xl:inline font-headline text-headline-md tracking-tight whitespace-nowrap">North South University</span>
+          </div>
+          <span class="hidden xl:inline-block h-6 w-px bg-on-nsu-navy/30" aria-hidden="true"></span>
+          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-nsu-navy/95 truncate">NSU Online Advising</h1>
+        </div>
+
+        <!-- Tablet & Desktop Student Profile & Logout -->
+        <div class="hidden md:flex items-center gap-gutter-lg xl:gap-gutter-xl shrink-0">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-9 h-9 xl:w-10 xl:h-10 rounded-full bg-timer-bg/20 border border-on-nsu-navy/30 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px] xl:text-[24px] text-on-nsu-navy" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg leading-tight">Student Name</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-nsu-navy/85 tabular-nums whitespace-nowrap">ID: 2020123456  |  CGPA: 3.36</span>
+            </div>
+          </div>
+
+          <span class="h-7 w-px bg-on-nsu-navy/30" aria-hidden="true"></span>
+
+          <button id="logout-btn" type="button" class="flex flex-col items-center justify-center gap-0.5 text-on-nsu-navy hover:text-timer-bg transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-nsu-navy rounded-sm px-gutter-sm py-gutter-xs">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Logout</span>
+          </button>
+        </div>
+
+        <!-- Mobile Profile Menu Trigger -->
+        <div class="relative md:hidden shrink-0">
+          <button id="mobile-profile-btn" type="button" aria-expanded="false" aria-controls="mobile-profile-menu" aria-label="Student profile and logout" class="w-10 h-10 rounded-full bg-timer-bg/20 border border-on-nsu-navy/30 flex items-center justify-center text-on-nsu-navy hover:bg-on-nsu-navy/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-nsu-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+          </button>
+
+          <div id="mobile-profile-menu" class="hidden absolute right-0 mt-gutter-sm w-60 bg-light-surface text-light-on-surface rounded-lg border border-light-outline-variant shadow-lg p-gutter-md z-40">
+            <div class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-light-outline-variant">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Student Name</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">ID: 2020123456</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">CGPA: 3.36</span>
+            </div>
+            <button id="mobile-logout-btn" type="button" class="mt-gutter-sm w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-DEFAULT text-danger-icon hover:bg-status-full-bg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Logout</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-[1648px] w-full mx-auto px-gutter-md md:px-page-padding py-gutter-md md:py-gutter-lg flex flex-col gap-gutter-md md:gap-gutter-lg">
+      <!-- Top Information Section: Search, Advising Timer, Advising Rules -->
+      <section aria-label="Advising Controls and Information" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-gutter-md md:gap-gutter-lg items-stretch">
+        <!-- A. Course Search -->
+        <div class="md:col-span-2 xl:col-span-6 flex items-center">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-full h-full min-h-[52px] md:min-h-[64px] bg-light-surface rounded-lg border border-light-outline-variant shadow-sm focus-within:border-nsu-navy focus-within:ring-1 focus-within:ring-nsu-navy px-gutter-md md:px-gutter-lg">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search course code or title</span>
+            <span aria-hidden="true" class="text-nsu-navy flex items-center mr-gutter-md">
+              <span class="material-symbols-outlined text-[22px]">search</span>
+            </span>
+            <input id="course-search-input" type="search" placeholder="Search course code or title, e.g. BUS101" class="w-full border-0 bg-transparent p-0 text-body-md font-body text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          </label>
+        </div>
+
+        <!-- B. Advising Timer -->
+        <div class="md:col-span-1 xl:col-span-3">
+          <div data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-timer-bg text-on-timer-bg border border-action-blue-border rounded-lg px-gutter-lg py-gutter-md flex items-center justify-center gap-gutter-md shadow-sm">
+            <span class="material-symbols-outlined text-[28px] md:text-[30px] text-nsu-navy shrink-0" aria-hidden="true">schedule</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-timer-bg">Advising Ends In:</span>
+              <span id="timer-short" data-design-text-token="timer-lg" class="font-timer text-timer-lg text-nsu-navy tabular-nums">15:00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- C. Advising Rules -->
+        <div class="md:col-span-1 xl:col-span-3">
+          <div data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full bg-rules-bg text-on-rules-bg border border-rules-border rounded-lg px-gutter-lg py-gutter-md flex items-center gap-gutter-md shadow-sm">
+            <span class="material-symbols-outlined text-[28px] md:text-[30px] text-rules-icon shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+            <div class="flex flex-col gap-0.5">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-rules-bg">Advising Rules</h2>
+              <ul class="flex flex-col gap-0.5">
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-[16px] text-rules-icon shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-rules-bg">Dropping is allowed.</span>
+                </li>
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-[16px] text-rules-icon shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-rules-bg">Section change is allowed.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Two-Column Dashboard: Left 70% Course Catalog, Right 30% Selected Courses on Desktop; Stacked on Tablet/Mobile -->
+      <div class="grid grid-cols-1 xl:grid-cols-10 gap-gutter-md md:gap-gutter-lg items-stretch flex-1 min-h-0">
+        <!-- Left Section (~70%): Course Catalog -->
+        <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-label="Course Catalog" class="xl:col-span-7 bg-light-surface rounded-lg border border-light-outline-variant shadow-sm flex flex-col overflow-hidden">
+          <!-- Navy Card Header -->
+          <header class="bg-nsu-navy text-on-nsu-navy px-gutter-md md:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md shrink-0">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] md:text-[22px]" aria-hidden="true">menu_book</span>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg">Course Catalog</h2>
+            </div>
+
+            <button id="refresh-seats-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-DEFAULT bg-nsu-navy-hover text-on-nsu-navy border border-on-nsu-navy/25 hover:bg-on-nsu-navy/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-nsu-navy transition-colors duration-state-change">
+              <span id="refresh-icon" class="material-symbols-outlined text-[18px] transition-transform duration-surface-enter" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Refresh Seats</span>
+            </button>
+          </header>
+
+          <!-- Mobile Course Cards (320px–767px) -->
+          <div id="catalog-mobile-list" class="md:hidden panel-scroll overflow-y-auto max-h-[440px] p-gutter-md flex flex-col gap-gutter-md flex-1">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Tablet & Desktop Independent Scrollable Table Container (768px+) -->
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="hidden md:block panel-scroll overflow-y-auto overflow-x-auto max-h-[540px] flex-1">
+            <table class="w-full border-collapse text-left">
+              <thead class="sticky top-0 z-10 bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-md text-light-on-surface whitespace-nowrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Course Code</span>
+                  </th>
+                  <th scope="col" class="px-gutter-sm py-gutter-md text-center text-light-on-surface whitespace-nowrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Section</span>
+                  </th>
+                  <th scope="col" class="px-gutter-sm py-gutter-md text-center text-light-on-surface whitespace-nowrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Faculty</span>
+                  </th>
+                  <th scope="col" class="px-gutter-sm py-gutter-md text-center text-light-on-surface whitespace-nowrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Credits</span>
+                  </th>
+                  <th scope="col" class="px-gutter-sm py-gutter-md text-center text-light-on-surface whitespace-nowrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Prerequisite</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-md text-center text-light-on-surface whitespace-nowrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Time</span>
+                  </th>
+                  <th scope="col" class="px-gutter-sm py-gutter-md text-center text-light-on-surface whitespace-nowrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Room</span>
+                  </th>
+                  <th scope="col" class="px-gutter-sm py-gutter-md text-center text-light-on-surface whitespace-nowrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Total Seats</span>
+                  </th>
+                  <th scope="col" class="px-gutter-sm py-gutter-md text-center text-light-on-surface whitespace-nowrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Available</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-md text-center text-light-on-surface whitespace-nowrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Action</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="catalog-tbody" class="divide-y divide-light-outline-variant">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Horizontal Status Legend -->
+          <footer class="px-gutter-lg py-gutter-md bg-light-surface border-t border-light-outline-variant flex flex-wrap items-center gap-x-gutter-xl gap-y-gutter-sm shrink-0">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-3 h-3 rounded-full bg-status-completed-dot inline-block shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Course Completed</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-3 h-3 rounded-full bg-status-advised-dot inline-block shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Advised</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-3 h-3 rounded-full bg-status-full-dot inline-block shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Section Full</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-3 h-3 rounded-full bg-status-prereq-dot inline-block shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Prerequisite Not Done</span>
+            </div>
+          </footer>
+        </section>
+
+        <!-- Right Section (~30%): Selected Courses -->
+        <aside data-component-id="card-action" data-component-type="card" data-component-variant="action" aria-label="Selected Courses" class="xl:col-span-3 bg-light-surface rounded-lg border border-light-outline-variant shadow-sm flex flex-col overflow-hidden">
+          <!-- Navy Card Header -->
+          <header class="bg-nsu-navy text-on-nsu-navy px-gutter-md md:px-gutter-lg py-gutter-md flex items-center gap-gutter-sm shrink-0">
+            <span class="material-symbols-outlined text-[20px] md:text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg">Selected Courses</h2>
+          </header>
+
+          <!-- Mobile Selected Course Cards (320px–767px) -->
+          <div id="selected-mobile-list" class="md:hidden panel-scroll overflow-y-auto max-h-[340px] p-gutter-md flex flex-col gap-gutter-sm flex-1">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Tablet & Desktop Independent Scrollable Table Container (768px+) -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="hidden md:block panel-scroll overflow-y-auto overflow-x-auto max-h-[420px] flex-1">
+            <table class="w-full border-collapse text-left">
+              <thead class="sticky top-0 z-10 bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-sm py-gutter-md text-center text-light-on-surface whitespace-nowrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Saved</span>
+                  </th>
+                  <th scope="col" class="px-gutter-sm py-gutter-md text-light-on-surface whitespace-nowrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Course Code</span>
+                  </th>
+                  <th scope="col" class="px-gutter-xs py-gutter-md text-center text-light-on-surface whitespace-nowrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Section</span>
+                  </th>
+                  <th scope="col" class="px-gutter-xs py-gutter-md text-center text-light-on-surface whitespace-nowrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Credits</span>
+                  </th>
+                  <th scope="col" class="px-gutter-xs py-gutter-md text-center text-light-on-surface whitespace-nowrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Time</span>
+                  </th>
+                  <th scope="col" class="px-gutter-xs py-gutter-md text-center text-light-on-surface whitespace-nowrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Drop</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="selected-tbody" class="divide-y divide-light-outline-variant">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Summary & Actions Footer -->
+          <footer class="px-gutter-md md:px-gutter-lg py-gutter-md md:py-gutter-lg border-t border-light-outline-variant bg-light-surface flex flex-col gap-gutter-md shrink-0">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Total Selected Credits:</span>
+              <span id="total-credits" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">9</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <button id="save-changes-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center px-gutter-sm py-gutter-md rounded-md bg-nsu-navy text-on-nsu-navy hover:bg-nsu-navy-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nsu-navy transition-colors duration-state-change whitespace-nowrap">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Save Changes</span>
+              </button>
+
+              <button id="discard-changes-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center px-gutter-sm py-gutter-md rounded-md bg-light-surface text-nsu-navy border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nsu-navy transition-colors duration-state-change whitespace-nowrap">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Discard Changes</span>
+              </button>
+            </div>
+
+            <p id="status-feedback" role="status" aria-live="polite" class="hidden text-body-sm font-body text-rules-icon text-center"></p>
+          </footer>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+   <script type="module" src="js/script.js"></script>
+
+
+</body></html>
